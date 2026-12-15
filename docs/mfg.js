@@ -153,7 +153,7 @@ function loc(m){
     yAxis:{type:"category",data:t10.map(nm),axisLabel:{color:"#475467"},axisLine:AX.axisLine,axisTick:AX.axisTick},
     series:[{name:"Premium sales",type:"bar",stack:"m",data:t10.map(function(r){return Math.round(r[5]);})},{name:"Luxury sales",type:"bar",stack:"m",data:t10.map(function(r){return Math.round(r[2]-r[5]);})}]});
   var gd=(gr.length>10?gr.slice(0,5).concat(gr.slice(-5)):gr.slice()).reverse();
-  opt("s-growth",{tooltip:{valueFormatter:function(v){return v+"%";}},grid:{left:100,right:50,top:10,bottom:20},xAxis:yval(function(v){return v+"%";}),
+  opt("s-growth",{tooltip:{valueFormatter:function(v){return v+"%";}},grid:{left:100,right:50,top:10,bottom:20},xAxis:Object.assign(yval(function(v){return v+"%";}),{min:function(v){return v.min<0?Math.floor(v.min/10)*10-20:0;}}),
     yAxis:{type:"category",data:gd.map(function(x){return x.n;}),axisLabel:{color:"#475467"},axisLine:{lineStyle:AX.axisLine.lineStyle,onZero:false},axisTick:AX.axisTick},
     series:[{type:"bar",data:gd.map(function(x){return {value:+(x.g*100).toFixed(1),itemStyle:{color:x.g>=0?T.good:T.bad},label:{show:true,formatter:"{c}%",position:x.g>=0?"right":"left"}};})}]});
   var big=rows.filter(function(r){return r[3]>=8;});   // rank only suburbs with at least 8 orders: tiny samples are noise
@@ -165,9 +165,6 @@ function loc(m){
   if(lux.length)li.push("Highest Luxury share: <b>"+lux[0].n+"</b> ("+pc(lux[0].v)+" of its sales) versus <b>"+lux[lux.length-1].n+"</b> ("+pc(lux[lux.length-1].v)+"): target Luxury offers where it already sells. (Suburbs with fewer than 8 orders are left out of these rankings.)");
   if(prm.length)li.push("Highest promotion dependence: <b>"+prm[0].n+"</b> ("+pc(prm[0].v)+" of its sales through promotions). Highest average order value: <b>"+aov[0].n+"</b> ("+usd(aov[0].v,true)+").");
   $("s-lins").innerHTML=ul(li);
-  $("s-suburbtbl").innerHTML=tbl([{t:"Suburb"},{t:"Orders"},{t:"Units"},{t:"Sales",bar:TINT,f:f2},{t:"Share",f:pc},{t:"Avg order",f:f2},
-      {t:"vs last month",f:function(v){return v==null?"-":'<span class="'+(v>=0?"up":"down")+'">'+(v>=0?"▲ ":"▼ ")+Math.abs(v*100).toFixed(1)+"%</span>";}},{t:"Premium share",f:pc},{t:"Promo share",f:pc}],
-    rows.map(function(r){var p=prev[r[1]];return {v:[nm(r),r[3],r[4],r[2],r[2]/tot,r[2]/r[3],p&&p[2]>0?(r[2]-p[2])/p[2]:null,r[5]/r[2],r[6]/r[2]]};}));
 }
 
 /* ---------- 5 PROFIT & COSTS ---------- */
