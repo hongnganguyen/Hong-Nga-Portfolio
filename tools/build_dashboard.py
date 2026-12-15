@@ -66,3 +66,13 @@ with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
     f.write("// SYNTHETIC sample data (seeded). Not real company data.\n")
     f.write("window.DATA = " + json.dumps({"mfg": mfg, "car": carj}, separators=(",", ":")) + ";\n")
 print("data.js", os.path.getsize(os.path.join(OUT, "data.js")) // 1024, "KB")
+
+# Cache busting: stamp the scripts in index.html with a short hash of their content, so a browser
+# (or GitHub Pages' 10-minute cache) never serves an older data.js / mfg.js after an update.
+import hashlib, re
+html_path = os.path.join(OUT, "index.html")
+html = open(html_path, encoding="utf-8").read()
+for js in ("data.js", "mfg.js"):
+    h = hashlib.md5(open(os.path.join(OUT, js), "rb").read()).hexdigest()[:8]
+    html = re.sub(r'src="%s(\?v=[0-9a-f]+)?"' % re.escape(js), 'src="%s?v=%s"' % (js, h), html)
+open(html_path, "w", encoding="utf-8").write(html)
