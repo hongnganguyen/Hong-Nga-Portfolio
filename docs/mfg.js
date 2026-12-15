@@ -139,10 +139,10 @@ function loc(m){
   var gr=rows.filter(function(r){return prev[r[1]]&&prev[r[1]][3]>=8&&r[3]>=8;}).map(function(r){return {n:nm(r),g:(r[2]-prev[r[1]][2])/prev[r[1]][2]};}).sort(function(a,b){return b.g-a.g;});
   var best=gr[0];
   $("s-lkpis").innerHTML=
-    kpi(3,"Active suburbs (with orders)",rows.length,m>1?dlt(rows.length,pk.length):null,true)+
-    kpi(3,"Top suburb · "+nm(rows[0]),pc(rows[0][2]/tot),null,true)+
-    kpi(3,"Top 5 suburbs share of sales",pc(top5),ptop5!=null?dlt(top5,ptop5):null,false)+
-    kpi(3,"Fastest growing suburb vs last month",best?best.n+" "+(best.g>=0?"+":"")+(best.g*100).toFixed(0)+"%":"-");
+    kpi(3,"Active suburbs (with orders)",rows.length,m>1?dlt(rows.length,pk.length):null,true).replace(/<\/div>$/,'<div class="knote">= number of suburbs with at least 1 order in the month</div></div>')+
+    kpi(3,"Top suburb · "+nm(rows[0]),pc(rows[0][2]/tot),null,true).replace(/<\/div>$/,'<div class="knote">= sales of the top suburb ÷ total sales</div></div>')+
+    kpi(3,"Top 5 suburbs share of sales",pc(top5),ptop5!=null?dlt(top5,ptop5):null,false).replace(/<\/div>$/,'<div class="knote">= sales of the 5 biggest suburbs ÷ total sales</div></div>')+
+    kpi(3,"Fastest growing suburb vs last month",best?best.n+" "+(best.g>=0?"+":"")+(best.g*100).toFixed(0)+"%":"-").replace(/<\/div>$/,'<div class="knote">= (sales − last month sales) ÷ last month sales; only suburbs with 8+ orders in both months</div></div>');
   drawMap("s-map",m);
   var top=rows.slice(0,12),cum=0,cp=top.map(function(r){cum+=r[2];return +(cum/tot*100).toFixed(1);});
   opt("s-pareto",{tooltip:{trigger:"axis"},legend:{top:0},color:[ACC,INK],grid:{left:48,right:44,top:30,bottom:46},xAxis:{type:"category",data:top.map(nm),axisLabel:{color:"#475467",rotate:35,fontSize:10},axisLine:AX.axisLine,axisTick:AX.axisTick},
