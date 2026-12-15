@@ -106,10 +106,10 @@ function promo(m){
   var pm=PM[m],no=NO[m],names=sortedPromos(m),t=MT[m],ps=sum(names.map(function(k){return pm[k].s;})),pcst=sum(names.map(function(k){return pm[k].p;})),pcos=sum(names.map(function(k){return pm[k].c;}));
   var mgP=ps?(ps-pcos-pcst)/ps:0,mgN=no.s?(no.s-no.c)/no.s:0,prev=m>1?PM[m-1]:null,ps0=prev?sum(Object.keys(prev).map(function(k){return prev[k].s;})):0;
   $("s-pkpis").innerHTML=
-    kpi(3,"Promo share of sales",pc(ps/(t.s||1)),m>1&&ps0?dlt(ps/(t.s||1),ps0/(MT[m-1].s||1)):null,true)+
+    kpi(3,"Promo share of sales",pc(ps/(t.s||1)),m>1&&ps0?dlt(ps/(t.s||1),ps0/(MT[m-1].s||1)):null,true).replace(/<\/div>$/,'<div class="knote">= sales of promo orders ÷ total sales</div></div>')+
     kpi(3,"Promo cost",usd(pcst),prev?dlt(pcst,sum(Object.keys(prev).map(function(k){return prev[k].p;}))):null,false)+
-    kpi(3,"Promo cost as % of promo sales",pc(ps?pcst/ps:0))+
-    '<div class="card kpi c3 two"><div><div class="l">Margin · promo</div><div class="v '+(mgP>=mgN?"up":"down")+'">'+pc(mgP)+'</div></div><div><div class="l">Margin · full price</div><div class="v">'+pc(mgN)+"</div></div></div>";
+    kpi(3,"Promo cost as % of promo sales",pc(ps?pcst/ps:0)).replace(/<\/div>$/,'<div class="knote">= promo cost ÷ sales of promo orders</div></div>')+
+    '<div class="card kpi c3 two"><div><div class="l">Margin · promo</div><div class="v '+(mgP>=mgN?"up":"down")+'">'+pc(mgP)+'</div><div class="knote">= (promo sales − COGS − promo cost) ÷ promo sales</div></div><div><div class="l">Margin · full price</div><div class="v">'+pc(mgN)+'</div><div class="knote">= (full-price sales − COGS) ÷ full-price sales</div></div></div>';
   $("s-promotbl").innerHTML=tbl([{t:"Promotion"},{t:"Orders"},{t:"Promo cost",bar:TINT,f:f2},{t:"COGS",f:f2},{t:"Sales",bar:TINT,f:f2},{t:"Profit",bar:TINT,f:f2},{t:"Margin",f:function(v){return '<span class="'+(v>=mgN?"up":"down")+'">'+pc(v)+"</span>";}}],
     names.map(function(k){var o=pm[k];return {v:[k,o.n,o.p,o.c,o.s,o.s-o.c-o.p,o.s?(o.s-o.c-o.p)/o.s:0]};}));
   donut("s-promodonut",names.map(function(k){return {name:k,value:+pm[k].s.toFixed(2)};}),usd(ps),PCOL);

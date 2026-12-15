@@ -69,9 +69,7 @@
   tr.grp td{background:#eceef2;font-weight:700;cursor:pointer}
   .scroll{overflow:auto;max-height:420px}
   .ins{font-size:12.5px;line-height:1.5}.ins ul{margin:4px 0 0 16px;padding:0}.ins li{margin-bottom:6px}
-  .ntbl td,.ntbl th{text-align:left;white-space:normal;vertical-align:top;cursor:default}
-  .ntbl td:first-child{font-weight:600;width:210px}.ntbl code{background:#f2f4f7;border-radius:4px;padding:0 4px;font-size:11.5px}
-  .nnote{font-size:12px;color:#475467;margin:8px 0 0}
+  .knote{font-size:10.5px;font-weight:400;color:#667085;line-height:1.3;margin-top:4px}
   .hdr2{display:flex;gap:12px}.hdr2 div{flex:1;text-align:center;color:#fff;font-weight:700;padding:8px;border-radius:4px}
   .hdr2 .a{background:#1f2933}.hdr2 .b{background:#e8590c}
   footer{padding:6px 14px 18px;font-size:12px;color:#475467}
@@ -145,27 +143,6 @@
   </div>
   <div class="grid">
     <div class="card c12"><h2>Promotion insights</h2><div class="ins" id="s-promoins"></div></div>
-  </div>
-  <div class="grid">
-    <div class="card c12"><h2>How these numbers are calculated</h2>
-      <table class="ntbl"><thead><tr><th>Item</th><th>Calculation</th><th>How to read it</th></tr></thead><tbody>
-        <tr><td>Promo order / full-price order</td><td>Promo order: <code>promotion_name</code> is not "None". Full-price order: <code>promotion_name</code> = "None".</td><td>Everything on this page splits the orders into these two groups.</td></tr>
-        <tr><td>Sales</td><td>Amount the customer pays, after the discount: unit price × quantity × (1 − discount of the code).</td><td>Revenue of the order.</td></tr>
-        <tr><td>COGS</td><td>Cost of the goods in the order (materials and production).</td><td>What it costs to make what was sold.</td></tr>
-        <tr><td>Promo cost</td><td>Cost of the promotion given on the order (discount value, gifts, vouchers).</td><td>The price paid to win the promo sales.</td></tr>
-        <tr><td>Promo share of sales</td><td>Sales of promo orders ÷ total sales of the month</td><td>How much revenue depends on promotions. The arrow is the relative change versus last month's share.</td></tr>
-        <tr><td>Promo cost</td><td>Sum of Promo cost over the promo orders of the month</td><td>The arrow is the % change versus last month; red when the cost goes up.</td></tr>
-        <tr><td>Promo cost as % of promo sales</td><td>Promo cost ÷ Sales of promo orders</td><td>Cost of the promotion for every A$100 of promo sales.</td></tr>
-        <tr><td>Margin · promo</td><td>(Sales of promo orders − COGS of promo orders − Promo cost) ÷ Sales of promo orders</td><td>Profit kept from each A$ of promo sales after goods and promotion cost.</td></tr>
-        <tr><td>Margin · full price</td><td>(Sales of full-price orders − COGS of full-price orders) ÷ Sales of full-price orders</td><td>The benchmark: what an order earns without any promotion.</td></tr>
-        <tr><td>Promotion performance table</td><td>Per code: Orders = number of orders; Promo cost, COGS, Sales = sums; Profit = Sales − COGS − Promo cost; Margin = Profit ÷ Sales.</td><td>Margin is green when it reaches the full-price margin, red when it is below.</td></tr>
-        <tr><td>Promotion name by sales</td><td>Sales of each promo code; the centre shows total promo sales.</td><td>Where the promotion money is concentrated.</td></tr>
-        <tr><td>Margin by promotion vs full price</td><td>Margin of each code; the dashed line is Margin · full price.</td><td>Dark bar: at or above the line. Light bar: below the line, the code dilutes profit.</td></tr>
-        <tr><td>Promotion share of sales by month</td><td>Promo sales ÷ total sales for each month of the year; the selected month is marked.</td><td>Trend: is the business relying more on promotions?</td></tr>
-        <tr><td>Insights</td><td>Largest code = highest Sales. Best code = highest Margin. Below baseline = codes with Margin under the full-price margin. Dilution = Margin · full price − Margin · promo (in points).</td><td>Text written automatically from the numbers above.</td></tr>
-      </tbody></table>
-      <p class="nnote">These margins only deduct COGS and Promo cost. Wages, warehouse and other fixed costs are not included, so they differ from the Profit margin on the Overview page.</p>
-    </div>
   </div>
 </section>
 
